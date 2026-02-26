@@ -1,0 +1,46 @@
+# Features and Flow - STC2 (AskMyNotes Gemini)
+
+## Key Features
+1. **Subject Management**:
+   - Create, edit, and delete study subjects.
+   - Distinct slots for organizing different courses.
+2. **AI Study Assistant (RAG)**:
+   - Upload PDF syllabus or notes.
+   - Context-aware chat based on uploaded documents.
+   - Difficulty selection (Easy, Medium, Hard).
+3. **Quiz Generation**:
+   - Automatically generate MCQs and Short Answer questions from notes.
+   - Explanations included with citations to source pages.
+4. **AI Voice Chat**:
+   - One-on-one voice conversations with the AI.
+   - High-quality voice synthesis via 11.ai.
+5. **Study Mode**:
+   - Neon gaming HUD aesthetic toggle for focused study sessions.
+6. **Authentication**:
+   - Secure login/signup via Firebase.
+   - Persistent user sessions.
+
+## Project Flow
+
+### 1. User Onboarding
+- User signs up or logs in via `Auth.jsx`.
+- Firebase Authentication validates credentials and redirect to Dashboard.
+
+### 2. Subject Setup
+- User creates a subject via `AddSubjectModal`.
+- Data is stored in Firestore.
+- User opens `SyllabusModal` to upload a PDF.
+
+### 3. Document Ingestion (Backend Flow)
+- Frontend sends PDF to FastAPI `/api/ingest_file`.
+- `rag_service.py` extracts text using PyMuPDF.
+- Context is indexed in memory for that specific `subject_id`.
+
+### 4. Interactive Learning
+- **Chat**: User asks a question in `ChatModal` -> Backend retrieves context -> Gemini generates JSON response -> UI displays answer with citations.
+- **Quiz**: User requests a quiz -> Backend generates questions based on notes -> User attempts quiz in UI.
+- **Voice**: User enters `VoiceChat` -> Real-time speech interaction based on subject context.
+
+### 5. Management
+- User can view/edit text notes in `NotesModal`.
+- Study Mode toggle changes global CSS variables for a gaming aesthetic.

@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hud-bg: #0a0e17;
+  --color-hud-panel: rgba(10, 14, 23, 0.7);
+  
+  /* Primary Bluish / Cyan - Default Mode */
+  --color-primary-base: #00d2ff;
+  --color-primary-light: #4ef0ff;
+  --color-primary-dark: #0088aa;
+  
+  /* Primary Purplish / Magenta - Study Mode */
+  --color-study-base: #d200ff;
+  --color-study-light: #f04eff;
+  --color-study-dark: #8800aa;
+}
+
+@layer base {
+  :root {
+    --theme-base: var(--color-primary-base);
+    --theme-light: var(--color-primary-light);
+    --theme-dark: var(--color-primary-dark);
+    --theme-glow: rgba(0, 210, 255, 0.4);
+    
+    background-color: var(--color-hud-bg);
+    color: #e0e8f5;
+  }
+  
+  body {
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.05) 0%, transparent 50%),
+      linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+      url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M39 39H1V1h38v38z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+    background-color: var(--color-hud-bg);
+    min-height: 100vh;
+    transition: all 0.5s ease;
+  }
+  
+  .study-mode {
+    --theme-base: var(--color-study-base);
+    --theme-light: var(--color-study-light);
+    --theme-dark: var(--color-study-dark);
+    --theme-glow: rgba(210, 0, 255, 0.4);
+  }
+  
+  .study-mode body {
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(210, 0, 255, 0.05) 0%, transparent 50%),
+      linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+      url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M39 39H1V1h38v38z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .hud-panel {
+    @apply bg-hud-panel border border-[var(--theme-dark)] backdrop-blur-md relative;
+    box-shadow: 0 0 15px var(--theme-glow), inset 0 0 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .hud-panel-angled {
+    @apply bg-hud-panel backdrop-blur-md relative border border-[var(--theme-dark)];
+    /* Use clip-path for that sci-fi angled corner look */
+    clip-path: polygon(
+      0 12px, 
+      12px 0, 
+      100% 0, 
+      100% calc(100% - 12px), 
+      calc(100% - 12px) 100%, 
+      0 100%
+    );
+    box-shadow: inset 0 0 20px var(--theme-glow);
+  }
+
+  /* We fake the borders around clip-path elements using a pseudo element since borders get clipped */
+  .hud-angled-border {
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(var(--theme-base), var(--theme-base)) top left / 100% 2px no-repeat,
+                linear-gradient(var(--theme-base), var(--theme-base)) bottom right / 100% 2px no-repeat,
+                linear-gradient(var(--theme-base), var(--theme-base)) top right / 2px 100% no-repeat,
+                linear-gradient(var(--theme-base), var(--theme-base)) bottom left / 2px 100% no-repeat;
+  }
+  
+  .hud-button {
+    @apply relative flex items-center justify-center p-2 text-[var(--theme-light)] hover:text-white transition-all duration-300;
+    text-shadow: 0 0 5px var(--theme-glow);
+  }
+
+  .hud-button::before {
+    content: '';
+    @apply absolute inset-0 border border-[var(--theme-base)] opacity-50 transition-all duration-300;
+    clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+  }
+
+  .hud-button:hover::before {
+    @apply bg-[var(--theme-glow)] opacity-100;
+    box-shadow: 0 0 10px var(--theme-base), inset 0 0 10px var(--theme-base);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 8px var(--theme-glow);
+    color: var(--theme-base);
+  }
+  
+  .border-glow {
+    border-color: var(--theme-base);
+    box-shadow: 0 0 10px var(--theme-glow), inset 0 0 10px var(--theme-glow);
+  }
+}

@@ -1,0 +1,38 @@
+# Project Architecture - STC2 (AskMyNotes Gemini)
+
+## Overview
+A full-stack RAG (Retrieval-Augmented Generation) application designed for students. It allows users to upload study materials (PDFs), manage subjects, and interact with an AI tutor for chat, voice conversations, and quiz generation.
+
+## Component Hierarchy (Frontend - React)
+- **App.jsx**: Main entry point, handles authentication state and theme (Study Mode).
+  - **Auth.jsx**: Handles user sign-in/sign-up via Firebase.
+  - **Header.jsx**: Top navigation, Profile management, and Study Mode toggle.
+  - **Home.jsx**: Dashboard where users manage subjects.
+    - **SubjectGrid.jsx**: Layout for displaying subject cards.
+      - **SubjectCard.jsx**: Displays subject info and actions.
+      - **EmptySlot.jsx**: Placeholder for creating new subjects.
+    - **Modals**:
+      - **AddSubjectModal.jsx**: Form to create a new subject.
+      - **ChatModal.jsx**: Large component for RAG-based AI chat.
+      - **SyllabusModal.jsx**: PDF upload and viewer.
+      - **NotesModal.jsx**: Text-based note management.
+      - **VoiceChat.jsx**: Real-time AI voice conversation (11.ai integration).
+
+## Backend Architecture (FastAPI)
+- **main.py**: REST API endpoints for document ingestion, chat, and quiz generation.
+- **rag_service.py**: Core logic for PDF processing (PyMuPDF) and Gemini 2.5 Flash integration.
+- **RAG Implementation**:
+  - In-memory context storage (keyed by subject_id).
+  - Prompt engineering for "AI Study Assistant" persona.
+  - Strict JSON response formatting for frontend consumption.
+
+## Frontend Services
+- **chatService.js**: Interfaces with the FastAPI backend for AI interaction.
+- **documentService.js**: Handles file uploads and Firebase Storage interactions.
+- **subjectService.js**: CRUD operations for subjects in Firebase Firestore.
+
+## Tech Stack
+- **Frontend**: Vite, React, Tailwind CSS, Framer Motion (animations).
+- **Backend**: FastAPI, Uvicorn, PyMuPDF (fitz), Google Generative AI (Gemini).
+- **Infrastructure**: Firebase (Auth, Firestore, Storage).
+- **External APIs**: 11.ai (Voice synthesis).
